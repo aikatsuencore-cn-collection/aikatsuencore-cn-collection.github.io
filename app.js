@@ -76,7 +76,7 @@
       "</svg>";
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
-  var IMAGE_VER = "20261125";
+  var IMAGE_VER = "20261210";
   function cardImg(card) {
     // 独立图片文件（images/cards/*.webp），支持浏览器懒加载与缓存；
     // 兼容旧的内联 base64（若某张图仍只在 CARD_IMG_DATA 中）；无图则用占位图。
@@ -157,6 +157,9 @@
 
   /* ---------- 系列分组切换（标签由数据自动生成，后期加第二季/第三季自动出现） ---------- */
   var groupRow = $("groupRow");
+  // 系列显示名映射：只改界面文字，卡片数据里的 group 值不变
+  var GROUP_LABELS = { "第一季": "第一弹", "第二季": "第二弹" };
+  function groupLabel(g) { return GROUP_LABELS[g] || g; }
   // 根据卡片数据里的 group 字段，生成系列标签 + 一个「全部」标签
   function buildGroupBar() {
     var groups = [];
@@ -169,14 +172,14 @@
       var on = (currentGroup === g);
       html += '<button type="button" class="group-btn' + (on ? " active" : "") +
               '" data-group="' + escapeHtml(g) + '" role="tab" aria-selected="' + (on ? "true" : "false") + '">' +
-              escapeHtml(g) + "</button>";
+              escapeHtml(groupLabel(g)) + "</button>";
     });
     groupRow.innerHTML = html;
     // 同步填充「添加卡片」弹窗里的系列下拉
     var sel = $("addGroup");
     if (sel) {
       sel.innerHTML = groups.map(function (g) {
-        return '<option value="' + escapeHtml(g) + '">' + escapeHtml(g) + "</option>";
+        return '<option value="' + escapeHtml(g) + '">' + escapeHtml(groupLabel(g)) + "</option>";
       }).join("");
     }
   }
@@ -194,7 +197,7 @@
 
   /* ---------- 顶部控制条收起 / 展开 ---------- */
   var topbar = $("topbar");
-  var topbarToggleText = $(".topbar-toggle-text");
+  var topbarToggleText = document.querySelector(".topbar-toggle-text");
   $("topbarToggle").addEventListener("click", function () {
     var collapsed = topbar.classList.toggle("collapsed");
     this.setAttribute("aria-expanded", collapsed ? "false" : "true");
@@ -832,6 +835,11 @@
     changelog: {
       title: "更新公告",
       html: "<div class=\"changelog-item\">" +
+        "<div class=\"changelog-date\">2026 / 12 / 10</div>" +
+        "<p>更新了第二弹80张卡片</p>" +
+        "<p>优化部分文字</p>" +
+        "</div>" +
+        "<div class=\"changelog-item\">" +
         "<div class=\"changelog-date\">2026 / 11 / 25</div>" +
         "<p>增加了6张一番赏卡片与2张官店卡片</p>" +
         "<p>优化了卡面加载速度</p>" +
