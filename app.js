@@ -76,7 +76,7 @@
       "</svg>";
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
-  var IMAGE_VER = "20261210";
+  var IMAGE_VER = "20261219g";
   function cardImg(card) {
     // 独立图片文件（images/cards/*.webp），支持浏览器懒加载与缓存；
     // 兼容旧的内联 base64（若某张图仍只在 CARD_IMG_DATA 中）；无图则用占位图。
@@ -835,6 +835,11 @@
     changelog: {
       title: "更新公告",
       html: "<div class=\"changelog-item\">" +
+        "<div class=\"changelog-date\">2026 / 12 / 19</div>" +
+        "<p>补全第二弹99张卡片</p>" +
+        "<p>更新4张促销卡</p>" +
+        "</div>" +
+        "<div class=\"changelog-item\">" +
         "<div class=\"changelog-date\">2026 / 12 / 10</div>" +
         "<p>更新了第二弹80张卡片</p>" +
         "<p>优化部分文字</p>" +
